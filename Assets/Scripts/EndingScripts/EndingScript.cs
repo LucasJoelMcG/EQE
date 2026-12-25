@@ -1,12 +1,14 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
+using static UnityEngine.GraphicsBuffer;
 
 public class EndingScript : MonoBehaviour
 {
     [Header("Movement")]
     [SerializeField] private Transform pointB;
     [SerializeField] private Transform pointC;
+    [SerializeField] private Transform pointD;
     [SerializeField] private float moveSpeed = 2f;
 
     [Header("Camera")]
@@ -59,6 +61,11 @@ public class EndingScript : MonoBehaviour
         PlayAnimation("Idle");
         yield return new WaitForSeconds(3f);
         yield return StartCoroutine(FadeIn());
+        MovePlayerToBossChairAndScaleUp();
+        yield return new WaitForSeconds(1f);
+        yield return StartCoroutine(FadeOut());
+        yield return new WaitForSeconds(3f);
+        yield return StartCoroutine(FadeIn());
 
         GoToCredits();
     }
@@ -79,6 +86,16 @@ public class EndingScript : MonoBehaviour
 
         yield return playerMove;
         yield return cameraMove;
+    }
+
+    private void MovePlayerToBossChairAndScaleUp() 
+    {
+        transform.position = new Vector2(pointD.position.x, pointD.position.y);
+
+        Vector3 newScale = transform.localScale;
+        newScale.x = -2f;
+        newScale.y = 2f;
+        transform.localScale = newScale;
     }
 
     private IEnumerator MoveTo(Vector3 target)
